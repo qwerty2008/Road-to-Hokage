@@ -1,0 +1,6 @@
+{
+  "name": "Học Viện Nhẫn Thuật — Nhận Diện Ấn Thủ Naruto",
+  "description": "Ứng dụng web học nhẫn thuật Naruto thời gian thực sử dụng mô hình nhận diện ấn thủ AI theo 12 con giáp, yêu cầu độ chính xác trên 30% và giữ ấn 3 giây để thi triển chiêu thức.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
