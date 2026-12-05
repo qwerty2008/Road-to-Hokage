@@ -17,6 +17,13 @@ export interface LiveDetectionSnapshot {
   rejectionReason: RejectionReason;
 }
 
+export interface SealLockBurst {
+  id: number;
+  kanji: string;
+  zodiacShort: string;
+  japaneseLabel: string;
+}
+
 interface CameraDojoStageProps {
   activeJutsu: Jutsu;
   customPracticeSign: ModelSignId | null;
@@ -29,7 +36,7 @@ interface CameraDojoStageProps {
   simulatedSign: ModelSignId | null;
   simulatedConfidence: number;
   liveDetection: LiveDetectionSnapshot;
-  recentLockLabel: string | null;
+  recentLockBurst: SealLockBurst | null;
   vfxJutsu: Jutsu | null;
   vfxTriggerId: number;
   videoRef: RefObject<HTMLVideoElement | null>;
@@ -53,7 +60,7 @@ export function CameraDojoStage({
   simulatedSign,
   simulatedConfidence,
   liveDetection,
-  recentLockLabel,
+  recentLockBurst,
   vfxJutsu,
   vfxTriggerId,
   videoRef,
@@ -305,11 +312,25 @@ export function CameraDojoStage({
           </div>
         )}
 
-        {/* Seal-Lock Toast Feedback when a 3-second hold succeeds */}
-        {recentLockLabel && vfxTriggerId === 0 && (
-          <div className="pointer-events-none absolute inset-x-0 top-1/2 z-20 flex -translate-y-1/2 justify-center">
-            <div className="rounded-lg border border-[#52DFA7]/50 bg-[#0E1A15]/90 px-4 py-2 text-sm font-semibold text-[#7CECC0] shadow-lg backdrop-blur-sm">
-              Đã khóa ấn: {recentLockLabel}
+        {/* Crimson Red Kanji Zoom & Fade Overlay when a hand sign is completed */}
+        {recentLockBurst && (
+          <div
+            key={recentLockBurst.id}
+            data-testid="seal-kanji-burst"
+            aria-live="polite"
+            className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
+          >
+            <div
+              aria-hidden="true"
+              className="animate-red-seal-ring absolute h-40 w-40 rounded-full border-4 border-[#DC2626]/80 shadow-[0_0_40px_rgba(220,38,38,0.75)] sm:h-48 sm:w-48"
+            />
+            <div className="animate-red-kanji-burst flex flex-col items-center select-none">
+              <span className="font-kanji red-kanji-glow text-8xl font-black leading-none text-[#EF233C] sm:text-9xl">
+                {recentLockBurst.kanji}
+              </span>
+              <span className="red-kanji-subglow mt-2 font-display text-sm font-bold tracking-widest uppercase text-[#FF4D5E]">
+                {recentLockBurst.zodiacShort} · {recentLockBurst.japaneseLabel}
+              </span>
             </div>
           </div>
         )}

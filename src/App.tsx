@@ -18,6 +18,7 @@ import { soundEngine } from './engine/soundEffects';
 import {
   CameraDojoStage,
   type LiveDetectionSnapshot,
+  type SealLockBurst,
 } from './components/CameraDojoStage';
 import { JutsuSequenceBar } from './components/JutsuSequenceBar';
 import { JutsuShowcase } from './components/JutsuShowcase';
@@ -140,7 +141,7 @@ export default function App() {
   trainingStateRef.current = trainingState;
 
   const [liveDetection, setLiveDetection] = useState<LiveDetectionSnapshot>(EMPTY_DETECTION);
-  const [recentLockLabel, setRecentLockLabel] = useState<string | null>(null);
+  const [recentLockBurst, setRecentLockBurst] = useState<SealLockBurst | null>(null);
   const [vfxJutsu, setVfxJutsu] = useState<Jutsu | null>(null);
   const [vfxTriggerId, setVfxTriggerId] = useState(0);
 
@@ -151,6 +152,7 @@ export default function App() {
   const streamRef = useRef<MediaStream | null>(null);
   const pipelineRef = useRef<NarutoHandSignPipeline | null>(null);
   const lockTimerRef = useRef<number | null>(null);
+  const lockBurstIdRef = useRef(0);
 
   const activeJutsuRef = useRef(activeJutsu);
   activeJutsuRef.current = activeJutsu;
@@ -167,14 +169,21 @@ export default function App() {
     soundEngine.playJutsuUnleash(jutsu.element);
   }, []);
 
-  const showLockFlash = useCallback((label: string) => {
-    setRecentLockLabel(label);
+  const showLockFlash = useCallback((signId: ModelSignId) => {
+    const zodiac = ZODIAC_BY_ID[signId];
+    lockBurstIdRef.current += 1;
+    setRecentLockBurst({
+      id: lockBurstIdRef.current,
+      kanji: zodiac.kanji,
+      zodiacShort: zodiac.zodiacShort,
+      japaneseLabel: zodiac.japaneseLabel,
+    });
     if (lockTimerRef.current) {
       window.clearTimeout(lockTimerRef.current);
     }
     lockTimerRef.current = window.setTimeout(() => {
-      setRecentLockLabel(null);
-    }, 1100);
+      setRecentLockBurst(null);
+    }, 1200);
   }, []);
 
   const resetForSequence = useCallback((seq: ModelSignId[]) => {
@@ -218,9 +227,8 @@ export default function App() {
       });
 
       if (evalRes.stepAdvanced && evalRes.lockedSign) {
-        const lockedZodiac = ZODIAC_BY_ID[evalRes.lockedSign];
         soundEngine.playSealLock(evalRes.nextState.currentStepIndex);
-        showLockFlash(`${lockedZodiac.displayName} (${lockedZodiac.kanji})`);
+        showLockFlash(evalRes.lockedSign);
 
         // In simulation mode, release held sign after locking so user deliberately triggers next step
         if (!streamRef.current) {
@@ -560,7 +568,7 @@ export default function App() {
                   simulatedSign={simulatedSign}
                   simulatedConfidence={simulatedConfidence}
                   liveDetection={liveDetection}
-                  recentLockLabel={recentLockLabel}
+                  recentLockBurst={recentLockBurst}
                   vfxJutsu={vfxJutsu}
                   vfxTriggerId={vfxTriggerId}
                   videoRef={videoRef}

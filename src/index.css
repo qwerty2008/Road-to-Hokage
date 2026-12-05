@@ -75,9 +75,68 @@
   animation: seal-burst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes red-kanji-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+    filter: blur(4px);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.05);
+    filter: blur(0px);
+  }
+  58% {
+    opacity: 0.95;
+    transform: scale(1.45);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.35);
+    filter: blur(6px);
+  }
+}
+
+.animate-red-kanji-burst {
+  animation: red-kanji-burst 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes red-seal-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  20% {
+    opacity: 0.75;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.1);
+  }
+}
+
+.animate-red-seal-ring {
+  animation: red-seal-ring 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.red-kanji-glow {
+  text-shadow:
+    0 0 24px rgba(239, 35, 60, 0.95),
+    0 0 56px rgba(185, 28, 28, 0.78),
+    0 4px 12px rgba(0, 0, 0, 0.85);
+}
+
+.red-kanji-subglow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-jutsu-banner,
-  .animate-seal-burst {
+  .animate-seal-burst,
+  .animate-red-kanji-burst,
+  .animate-red-seal-ring {
     animation: none;
   }
 }
