@@ -4,9 +4,7 @@ import { ELEMENT_META, type Jutsu } from '../data/jutsus';
 import { ZODIAC_BY_ID, ZODIAC_SIGNS, type ModelSignId } from '../data/zodiacSigns';
 import type { RejectionReason } from '../engine/recognitionState';
 import { JutsuEffectsCanvas } from './JutsuEffectsCanvas';
-import dojoBackdropUrl from '../assets/images/dojo_scroll_backdrop_1796425681645.jpg';
-
-const DOJO_BACKDROP_URL = dojoBackdropUrl;
+import { DOJO_BACKDROP_URL } from '../utils/localAssets';
 
 export interface LiveDetectionSnapshot {
   hasHand: boolean;
@@ -117,14 +115,58 @@ export function CameraDojoStage({
         data-testid="camera-dojo-stage"
       >
         {/* Atmospheric twilight dojo backdrop shown whenever webcam is off */}
-        {!cameraActive && (
-          <img
-            src={DOJO_BACKDROP_URL}
-            alt="Võ đường luyện nhẫn thuật Konoha"
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
-          />
-        )}
+        {!cameraActive &&
+          (DOJO_BACKDROP_URL ? (
+            <img
+              src={DOJO_BACKDROP_URL}
+              alt="Võ đường luyện nhẫn thuật Konoha"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full object-cover opacity-55"
+            />
+          ) : (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_22%,rgba(232,93,34,0.28),rgba(24,18,13,0.96)_62%,#0E0C0A_100%)]"
+            >
+              <svg
+                viewBox="0 0 800 550"
+                preserveAspectRatio="xMidYMid slice"
+                className="h-full w-full opacity-35"
+              >
+                <defs>
+                  <pattern id="shoji-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                    <path
+                      d="M 80 0 L 0 0 0 80"
+                      fill="none"
+                      stroke="#E8C68A"
+                      strokeWidth="1"
+                      strokeOpacity="0.28"
+                    />
+                  </pattern>
+                </defs>
+                <rect width="800" height="550" fill="url(#shoji-grid)" />
+                <circle
+                  cx="400"
+                  cy="210"
+                  r="140"
+                  fill="none"
+                  stroke="#E85D22"
+                  strokeWidth="2"
+                  strokeOpacity="0.45"
+                  strokeDasharray="10 8"
+                />
+                <circle
+                  cx="400"
+                  cy="210"
+                  r="105"
+                  fill="none"
+                  stroke="#D9A441"
+                  strokeWidth="1.5"
+                  strokeOpacity="0.4"
+                />
+              </svg>
+            </div>
+          ))}
 
         {/* Live mirrored webcam video */}
         <video

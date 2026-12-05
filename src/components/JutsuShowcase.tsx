@@ -4,11 +4,7 @@ import { ELEMENT_META, JUTSUS, type Jutsu } from '../data/jutsus';
 import { ZODIAC_BY_ID } from '../data/zodiacSigns';
 import { HandSignImage } from './HandSignImage';
 import { JutsuEffectsCanvas } from './JutsuEffectsCanvas';
-import fireEmblemUrl from '../assets/images/emblem_fire_katon_1796425681874.jpg';
-import lightningEmblemUrl from '../assets/images/emblem_lightning_raiton_1796425682855.jpg';
-
-const FIRE_EMBLEM_URL = fireEmblemUrl;
-const LIGHTNING_EMBLEM_URL = lightningEmblemUrl;
+import { FIRE_EMBLEM_URL, LIGHTNING_EMBLEM_URL } from '../utils/localAssets';
 
 interface JutsuShowcaseProps {
   masteredIds: Set<string>;
@@ -38,18 +34,66 @@ export function JutsuShowcase({
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-stretch">
         <div className="relative lg:col-span-7 min-h-[300px] overflow-hidden rounded-xl border border-[#E8C68A]/20 bg-[#120F0C]">
           {/* Subtle elemental crest art background */}
-          <img
-            src={
+          {(() => {
+            const emblemSrc =
               previewJutsu.element === 'lightning' ||
               previewJutsu.element === 'water' ||
               previewJutsu.element === 'ice'
                 ? LIGHTNING_EMBLEM_URL
-                : FIRE_EMBLEM_URL
+                : FIRE_EMBLEM_URL;
+
+            if (emblemSrc) {
+              return (
+                <img
+                  src={emblemSrc}
+                  alt={`Biểu trưng chakra ${elemMeta.label}`}
+                  referrerPolicy="no-referrer"
+                  className="absolute inset-0 h-full w-full object-cover opacity-35"
+                />
+              );
             }
-            alt={`Biểu trưng chakra ${elemMeta.label}`}
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover opacity-35"
-          />
+
+            return (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-end pr-8 opacity-25"
+                style={{
+                  background: `radial-gradient(circle at 75% 45%, ${elemMeta.accentHex}44 0%, transparent 65%)`,
+                }}
+              >
+                <svg viewBox="0 0 220 220" className="h-56 w-56">
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="96"
+                    fill="none"
+                    stroke={elemMeta.accentHex}
+                    strokeWidth="2.5"
+                    strokeDasharray="12 8"
+                  />
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="72"
+                    fill="none"
+                    stroke="#E8C68A"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x="110"
+                    y="128"
+                    textAnchor="middle"
+                    fill={elemMeta.accentHex}
+                    fontSize="68"
+                    fontWeight="900"
+                    className="font-kanji"
+                  >
+                    {elemMeta.kanji}
+                  </text>
+                </svg>
+              </div>
+            );
+          })()}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#0E0C0A]/90 via-[#0E0C0A]/45 to-[#0E0C0A]/60"
