@@ -633,23 +633,6 @@ export default function App() {
           />
         )}
       </main>
-
-      <footer className="mt-auto border-t border-[#E8C68A]/12 bg-[#0B0908] px-4 py-4 sm:px-6">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-3 text-xs text-[#8E7F6D]">
-          <p>
-            Học Viện Nhẫn Thuật · Mô hình nhận diện ấn thủ AI từ kho mã nguồn{' '}
-            <a
-              href="https://github.com/ben-tiki/naruto-handsign-recognition"
-              target="_blank"
-              rel="noreferrer"
-              className="text-[#C7B39B] underline decoration-[#E8C68A]/35 underline-offset-2 hover:text-[#F4ECE1]"
-            >
-              ben-tiki/naruto-handsign-recognition
-            </a>
-          </p>
-          <p>Quy tắc công nhận: Độ chính xác &gt; 30% · Giữ ấn 3.0 giây</p>
-        </div>
-      </footer>
     </div>
   );
 }

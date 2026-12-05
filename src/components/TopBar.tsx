@@ -30,16 +30,17 @@ export function TopBar({
         <button
           type="button"
           onClick={() => onChangeView('dojo')}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D22] rounded-md"
+          className="flex items-center gap-3 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E85D22] rounded-md"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-[#E85D22] font-kanji text-base font-black text-[#0E0C0A]"
-          >
-            忍
+          <span className="relative flex h-8 w-[69px] sm:h-9 sm:w-[77px] shrink-0 overflow-hidden rounded-[6px] ring-1 ring-[#E8C68A]/35 shadow-[0_2px_10px_rgba(0,0,0,0.65)] bg-[#1A1714]">
+            <img
+              src="./assets/aistudio/Polished_Konoha_Forehead_Protector_Plate_27ff3240.png"
+              alt="Logo Road to Hokage"
+              className="h-full w-full object-cover object-[50%_51.2%] scale-[1.06]"
+            />
           </span>
           <span className="font-display text-lg font-bold tracking-tight text-[#F7EFE2]">
-            Học Viện Nhẫn Thuật
+            Road to Hokage
           </span>
         </button>
 
