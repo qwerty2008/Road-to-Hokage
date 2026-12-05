@@ -4,8 +4,9 @@ import { ELEMENT_META, type Jutsu } from '../data/jutsus';
 import { ZODIAC_BY_ID, ZODIAC_SIGNS, type ModelSignId } from '../data/zodiacSigns';
 import type { RejectionReason } from '../engine/recognitionState';
 import { JutsuEffectsCanvas } from './JutsuEffectsCanvas';
+import dojoBackdropUrl from '../assets/images/dojo_scroll_backdrop_1796425681645.jpg';
 
-const DOJO_BACKDROP_URL = '/src/assets/images/dojo_scroll_backdrop_1796425681645.jpg';
+const DOJO_BACKDROP_URL = dojoBackdropUrl;
 
 export interface LiveDetectionSnapshot {
   hasHand: boolean;

@@ -4,9 +4,11 @@ import { ELEMENT_META, JUTSUS, type Jutsu } from '../data/jutsus';
 import { ZODIAC_BY_ID } from '../data/zodiacSigns';
 import { HandSignImage } from './HandSignImage';
 import { JutsuEffectsCanvas } from './JutsuEffectsCanvas';
+import fireEmblemUrl from '../assets/images/emblem_fire_katon_1796425681874.jpg';
+import lightningEmblemUrl from '../assets/images/emblem_lightning_raiton_1796425682855.jpg';
 
-const FIRE_EMBLEM_URL = '/src/assets/images/emblem_fire_katon_1796425681874.jpg';
-const LIGHTNING_EMBLEM_URL = '/src/assets/images/emblem_lightning_raiton_1796425682855.jpg';
+const FIRE_EMBLEM_URL = fireEmblemUrl;
+const LIGHTNING_EMBLEM_URL = lightningEmblemUrl;
 
 interface JutsuShowcaseProps {
   masteredIds: Set<string>;
