@@ -3,10 +3,10 @@ import type { ModelSignId } from '../data/zodiacSigns';
 /**
  * Core recognition rules requested by the user:
  * 1. Accuracy must be strictly greater than 30% (> 0.30) to recognize a hand sign as valid.
- * 2. Holding the valid target hand sign for 3.0 seconds (3000ms) advances to the next hand sign.
+ * 2. Holding the valid target hand sign for 2.0 seconds (2000ms) advances to the next hand sign.
  */
 export const DEFAULT_MIN_CONFIDENCE = 0.3;
-export const DEFAULT_HOLD_DURATION_MS = 3000;
+export const DEFAULT_HOLD_DURATION_MS = 2000;
 export const DEFAULT_JITTER_GRACE_MS = 350;
 
 export type RejectionReason = 'no_hand' | 'wrong_sign' | 'low_confidence' | null;
@@ -45,11 +45,11 @@ export interface EvaluationResult {
   nextState: SequenceTrainingState;
   /** True when the predicted sign matches the active target AND confidence > minConfidence */
   isTargetMatched: boolean;
-  /** Normalized progress in [0, 1] for the 3-second hold ring */
+  /** Normalized progress in [0, 1] for the 2-second hold ring */
   holdProgress: number;
-  /** Remaining hold seconds (e.g., 3.0 down to 0.0) */
+  /** Remaining hold seconds (e.g., 2.0 down to 0.0) */
   remainingSeconds: number;
-  /** True on the exact tick a sign completes its 3-second hold */
+  /** True on the exact tick a sign completes its 2-second hold */
   stepAdvanced: boolean;
   /** The sign that just locked in, if stepAdvanced is true */
   lockedSign: ModelSignId | null;

@@ -33,7 +33,7 @@ const EMPTY_DETECTION: LiveDetectionSnapshot = {
   topPredictions: [],
   isTargetMatched: false,
   holdProgress: 0,
-  remainingSeconds: 3.0,
+  remainingSeconds: 2.0,
   rejectionReason: null,
 };
 
