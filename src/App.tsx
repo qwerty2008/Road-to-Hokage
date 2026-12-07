@@ -127,7 +127,6 @@ export default function App() {
   // Simulation mode state (for camera-less training & verification)
   const [simulationMode, setSimulationMode] = useState(false);
   const [simulatedSign, setSimulatedSign] = useState<ModelSignId | null>(null);
-  const [simulatedConfidence, setSimulatedConfidence] = useState(0.82);
 
   // Sequence progress & live UI feedback
   const activeSequence: ModelSignId[] = customPracticeSign
@@ -160,8 +159,6 @@ export default function App() {
   customPracticeRef.current = customPracticeSign;
   const simulatedSignRef = useRef(simulatedSign);
   simulatedSignRef.current = simulatedSign;
-  const simulatedConfidenceRef = useRef(simulatedConfidence);
-  simulatedConfidenceRef.current = simulatedConfidence;
 
   const triggerJutsuEffect = useCallback((jutsu: Jutsu) => {
     setVfxJutsu(jutsu);
@@ -434,7 +431,7 @@ export default function App() {
     const intervalId = window.setInterval(() => {
       const now = performance.now();
       const simSign = simulatedSignRef.current;
-      const simConf = simulatedConfidenceRef.current;
+      const simConf = 0.85;
 
       processFrame(
         {
@@ -566,7 +563,6 @@ export default function App() {
                   cameraError={cameraError}
                   simulationMode={simulationMode}
                   simulatedSign={simulatedSign}
-                  simulatedConfidence={simulatedConfidence}
                   liveDetection={liveDetection}
                   recentLockBurst={recentLockBurst}
                   vfxJutsu={vfxJutsu}
@@ -586,7 +582,6 @@ export default function App() {
                     });
                   }}
                   onSelectSimulatedSign={setSimulatedSign}
-                  onChangeSimulatedConfidence={setSimulatedConfidence}
                   onEffectEnd={() => setVfxTriggerId(0)}
                 />
               </div>

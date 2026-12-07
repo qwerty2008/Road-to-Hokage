@@ -34,7 +34,6 @@ interface CameraDojoStageProps {
   cameraError: string | null;
   simulationMode: boolean;
   simulatedSign: ModelSignId | null;
-  simulatedConfidence: number;
   liveDetection: LiveDetectionSnapshot;
   recentLockBurst: SealLockBurst | null;
   vfxJutsu: Jutsu | null;
@@ -44,7 +43,6 @@ interface CameraDojoStageProps {
   onStartCamera: () => void;
   onToggleSimulationMode: () => void;
   onSelectSimulatedSign: (signId: ModelSignId | null) => void;
-  onChangeSimulatedConfidence: (confidence: number) => void;
   onEffectEnd: () => void;
 }
 
@@ -58,7 +56,6 @@ export function CameraDojoStage({
   cameraError,
   simulationMode,
   simulatedSign,
-  simulatedConfidence,
   liveDetection,
   recentLockBurst,
   vfxJutsu,
@@ -68,7 +65,6 @@ export function CameraDojoStage({
   onStartCamera,
   onToggleSimulationMode,
   onSelectSimulatedSign,
-  onChangeSimulatedConfidence,
   onEffectEnd,
 }: CameraDojoStageProps) {
   const targetSign = ZODIAC_BY_ID[targetSignId];
@@ -78,8 +74,6 @@ export function CameraDojoStage({
   const elemMeta = ELEMENT_META[activeJutsu.element];
 
   const isPlayingVfx = vfxTriggerId > 0 && vfxJutsu !== null;
-  const confidencePercent = isPlayingVfx ? 100 : Math.round(liveDetection.confidence * 100);
-  const passesThreshold = isPlayingVfx || liveDetection.confidence > 0.3;
 
   // SVG circular hold progress ring geometry
   const ringRadius = 46;
@@ -97,21 +91,21 @@ export function CameraDojoStage({
   } else if (liveDetection.isTargetMatched) {
     statusTone = 'matched';
     statusHeadline = `Đúng ấn ${targetSign.displayName} · Giữ yên tay`;
-    statusDetail = `Độ chính xác ${confidencePercent}% (trên 30%) · Còn ${liveDetection.remainingSeconds.toFixed(1)}s`;
-  } else if (liveDetection.rejectionReason === 'low_confidence' && detectedSignMeta) {
+    statusDetail = `Giữ ổn định thêm ${liveDetection.remainingSeconds.toFixed(1)}s`;
+  } else if (liveDetection.rejectionReason === 'low_confidence') {
     statusTone = 'warn';
-    statusHeadline = `Độ chính xác ${confidencePercent}% — chưa đạt trên 30%`;
-    statusDetail = `Đang nghiêng về ấn ${detectedSignMeta.displayName}, hãy chỉnh tay rõ ánh sáng hơn.`;
+    statusHeadline = 'Ấn tay chưa rõ — giữ tay ổn định hơn';
+    statusDetail = `Chỉnh bàn tay rõ ánh sáng để tạo ấn ${targetSign.displayName}.`;
   } else if (liveDetection.rejectionReason === 'wrong_sign' && detectedSignMeta) {
     statusTone = 'warn';
-    statusHeadline = `Đang nhận: ${detectedSignMeta.displayName} (${confidencePercent}%)`;
+    statusHeadline = `Đang nhận: ${detectedSignMeta.displayName}`;
     statusDetail = `Cần kết ấn: ${targetSign.displayName} (${targetSign.kanji})`;
   } else if (cameraActive || simulationMode) {
     statusTone = 'neutral';
     statusHeadline = simulationMode
       ? 'Chọn ấn ở bảng mô phỏng bên dưới để giữ 2 giây'
       : 'Đưa hai bàn tay vào chính giữa khung camera';
-    statusDetail = `Mục tiêu: ${targetSign.displayName} · Ngưỡng công nhận > 30%`;
+    statusDetail = `Mục tiêu: ${targetSign.displayName} · Giữ ấn 2.0 giây`;
   }
 
   return (
@@ -335,72 +329,31 @@ export function CameraDojoStage({
           </div>
         )}
 
-        {/* Bottom HUD: Live Recognition Readout + >30% Accuracy Bar */}
+        {/* Bottom HUD: Live Recognition Status */}
         <div className="absolute inset-x-0 bottom-0 z-10 px-5 pb-4 pt-6">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="min-w-0">
-              <div className="flex items-center gap-2">
-                {statusTone === 'matched' ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#52DFA7]" aria-hidden="true" />
-                ) : statusTone === 'warn' ? (
-                  <AlertCircle className="h-4 w-4 shrink-0 text-[#F5B041]" aria-hidden="true" />
-                ) : (
-                  <Hand className="h-4 w-4 shrink-0 text-[#B5A591]" aria-hidden="true" />
-                )}
-                <p
-                  data-testid="recognition-status-text"
-                  className={`truncate text-sm font-semibold ${
-                    statusTone === 'matched'
-                      ? 'text-[#7CECC0]'
-                      : statusTone === 'warn'
-                        ? 'text-[#F7C56B]'
-                        : 'text-[#F4ECE1]'
-                  }`}
-                >
-                  {statusHeadline}
-                </p>
-              </div>
-              <p className="mt-0.5 text-xs text-[#C7B7A2]">{statusDetail}</p>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              {statusTone === 'matched' ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#52DFA7]" aria-hidden="true" />
+              ) : statusTone === 'warn' ? (
+                <AlertCircle className="h-4 w-4 shrink-0 text-[#F5B041]" aria-hidden="true" />
+              ) : (
+                <Hand className="h-4 w-4 shrink-0 text-[#B5A591]" aria-hidden="true" />
+              )}
+              <p
+                data-testid="recognition-status-text"
+                className={`truncate text-sm font-semibold ${
+                  statusTone === 'matched'
+                    ? 'text-[#7CECC0]'
+                    : statusTone === 'warn'
+                      ? 'text-[#F7C56B]'
+                      : 'text-[#F4ECE1]'
+                }`}
+              >
+                {statusHeadline}
+              </p>
             </div>
-
-            {/* Live Accuracy Bar with explicit 30% recognition line */}
-            <div className="w-full max-w-[240px]">
-              <div className="mb-1 flex items-center justify-between text-[11px] tabular-nums">
-                <span className="text-[#C7B7A2]">Độ chính xác AI</span>
-                <span
-                  data-testid="confidence-readout"
-                  className={`font-mono font-semibold ${
-                    passesThreshold ? 'text-[#7CECC0]' : 'text-[#F7C56B]'
-                  }`}
-                >
-                  {confidencePercent}% {passesThreshold ? '(Đạt >30%)' : '(Cần >30%)'}
-                </span>
-              </div>
-              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#2A241E]">
-                {/* Accuracy fill bar */}
-                <div
-                  className={`h-full transition-all duration-100 ${
-                    isPlayingVfx || liveDetection.isTargetMatched
-                      ? 'bg-[#10B981]'
-                      : passesThreshold
-                        ? 'bg-[#E85D22]'
-                        : 'bg-[#94836E]'
-                  }`}
-                  style={{ width: `${Math.min(100, Math.max(0, confidencePercent))}%` }}
-                />
-                {/* Vertical 30% threshold indicator line */}
-                <div
-                  aria-hidden="true"
-                  title="Ngưỡng công nhận 30%"
-                  className="absolute inset-y-0 left-[30%] w-[2px] bg-[#FFF7EA]"
-                />
-              </div>
-              <div className="mt-0.5 flex justify-between text-[10px] text-[#9A8A76] tabular-nums">
-                <span>0%</span>
-                <span className="text-[#E8C68A]">Ngưỡng 30%</span>
-                <span>100%</span>
-              </div>
-            </div>
+            <p className="mt-0.5 text-xs text-[#C7B7A2]">{statusDetail}</p>
           </div>
         </div>
 
@@ -412,7 +365,7 @@ export function CameraDojoStage({
         />
       </div>
 
-      {/* Practice Simulator Panel (allows full testing without webcam & inspecting >30% rule) */}
+      {/* Practice Simulator Panel (allows full testing without webcam) */}
       <div className="rounded-xl border border-[#E8C68A]/15 bg-[#171411] p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
@@ -422,7 +375,7 @@ export function CameraDojoStage({
                 Chế Độ Mô Phỏng Ấn Thủ (Không Cần Camera)
               </h3>
               <p className="text-xs text-[#A89882]">
-                Dùng khi thiết bị không có webcam hoặc muốn thử quy tắc độ chính xác &gt;30% và giữ 2 giây.
+                Dùng khi thiết bị không có webcam hoặc muốn luyện chuỗi ấn nhanh trong 2 giây.
               </p>
             </div>
           </div>
@@ -442,31 +395,11 @@ export function CameraDojoStage({
         </div>
 
         {simulationMode && (
-          <div className="mt-4 space-y-4 border-t border-[#E8C68A]/12 pt-4">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <label
-                htmlFor="sim-confidence-slider"
-                className="flex flex-1 min-w-[220px] flex-col gap-1.5 text-xs text-[#D6C5AE]"
-              >
-                <span className="flex items-center justify-between tabular-nums">
-                  <span>Độ chính xác mô phỏng</span>
-                  <strong className="font-mono text-[#F7EFE2]">
-                    {Math.round(simulatedConfidence * 100)}%{' '}
-                    {simulatedConfidence > 0.3 ? '· Hợp lệ (>30%)' : '· Bị từ chối (≤30%)'}
-                  </strong>
-                </span>
-                <input
-                  id="sim-confidence-slider"
-                  type="range"
-                  min={10}
-                  max={98}
-                  step={1}
-                  value={Math.round(simulatedConfidence * 100)}
-                  onChange={(e) => onChangeSimulatedConfidence(Number(e.target.value) / 100)}
-                  className="accent-[#E85D22] cursor-pointer"
-                />
-              </label>
-
+          <div className="mt-4 space-y-3 border-t border-[#E8C68A]/12 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs text-[#C7B7A2]">
+                Chọn ấn mục tiêu để giữ trong 2.0 giây hoặc thử bất kỳ ấn nào bên dưới.
+              </p>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
