@@ -103,9 +103,9 @@ export function CameraDojoStage({
   } else if (cameraActive || simulationMode) {
     statusTone = 'neutral';
     statusHeadline = simulationMode
-      ? 'Chọn ấn ở bảng mô phỏng bên dưới để giữ 2 giây'
+      ? 'Chọn ấn ở bảng mô phỏng bên dưới để giữ 1 giây'
       : 'Đưa hai bàn tay vào chính giữa khung camera';
-    statusDetail = `Mục tiêu: ${targetSign.displayName} · Giữ ấn 2.0 giây`;
+    statusDetail = `Mục tiêu: ${targetSign.displayName} · Giữ ấn 1.0 giây`;
   }
 
   return (
@@ -216,7 +216,7 @@ export function CameraDojoStage({
             </h1>
           </div>
 
-          {/* 2.0s Chakra Hold Circular Ring */}
+          {/* 1.0s Chakra Hold Circular Ring */}
           <div
             className="relative flex h-[76px] w-[76px] shrink-0 items-center justify-center rounded-full bg-[#0E0C0A]/80 backdrop-blur-sm"
             data-testid="hold-timer-ring"
@@ -248,7 +248,7 @@ export function CameraDojoStage({
               <span className="font-mono text-sm font-semibold text-[#FFF7EA] tabular-nums">
                 {liveDetection.isTargetMatched || liveDetection.holdProgress > 0
                   ? `${liveDetection.remainingSeconds.toFixed(1)}s`
-                  : '2.0s'}
+                  : '1.0s'}
               </span>
               <span className="text-[10px] text-[#B5A591]">giữ ấn</span>
             </div>
@@ -375,7 +375,7 @@ export function CameraDojoStage({
                 Chế Độ Mô Phỏng Ấn Thủ (Không Cần Camera)
               </h3>
               <p className="text-xs text-[#A89882]">
-                Dùng khi thiết bị không có webcam hoặc muốn luyện chuỗi ấn nhanh trong 2 giây.
+                Dùng khi thiết bị không có webcam hoặc muốn luyện chuỗi ấn nhanh trong 1 giây.
               </p>
             </div>
           </div>
@@ -398,7 +398,7 @@ export function CameraDojoStage({
           <div className="mt-4 space-y-3 border-t border-[#E8C68A]/12 pt-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-[#C7B7A2]">
-                Chọn ấn mục tiêu để giữ trong 2.0 giây hoặc thử bất kỳ ấn nào bên dưới.
+                Chọn ấn mục tiêu để giữ trong 1.0 giây hoặc thử bất kỳ ấn nào bên dưới.
               </p>
               <div className="flex items-center gap-2">
                 <button

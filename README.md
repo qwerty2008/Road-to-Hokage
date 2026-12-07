@@ -7,12 +7,12 @@
 - **Nhận diện ấn thủ AI thời gian thực**: Kết hợp **MediaPipe Hand Landmarker** (phát hiện khung bàn tay và khớp ngón tay) với mô hình phân loại **TensorFlow.js** từ dự án [ben-tiki/naruto-handsign-recognition](https://github.com/ben-tiki/naruto-handsign-recognition).
 - **Quy tắc công nhận chính xác**:
   - Chỉ công nhận ấn hợp lệ khi độ chính xác AI **trên 30%** (`> 0.30`).
-  - Giữ đúng ấn mục tiêu trong **2.0 giây** để khóa ấn và tự động chuyển sang ấn tiếp theo trong chuỗi nhẫn thuật.
+  - Giữ đúng ấn mục tiêu trong **1.0 giây** để khóa ấn và tự động chuyển sang ấn tiếp theo trong chuỗi nhẫn thuật.
 - **Hiệu ứng kết ấn & nhẫn thuật**:
   - Mỗi khi hoàn thành một ấn, chữ Hán màu đỏ tương ứng cùng vòng ấn chú sẽ phóng to ở giữa màn hình rồi mờ dần.
   - Hoàn tất toàn bộ chuỗi ấn sẽ kích hoạt hiệu ứng chiêu thức trên Canvas theo 7 hệ (Hỏa, Lôi, Thủy, Phong, Thổ, Băng, Ảnh) kèm âm thanh.
 - **Hướng dẫn trực quan 12 Con Giáp**: Hiển thị hình ảnh thực tế cách đặt tay, mô tả chi tiết và mẹo đặt tay trước camera cho từng ấn.
-- **Chế độ mô phỏng không cần camera**: Cho phép thử chuỗi nhẫn thuật và kiểm tra ngưỡng độ chính xác `> 30%` / thời gian giữ `2.0s` ngay trên thiết bị không có webcam.
+- **Chế độ mô phỏng không cần camera**: Cho phép thử chuỗi nhẫn thuật và giữ ấn **1.0 giây** ngay trên thiết bị không có webcam.
 
 ## Bảng 12 Ấn Thủ Theo 12 Con Giáp
 

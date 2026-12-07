@@ -179,7 +179,7 @@ export function JutsuShowcase({
           </div>
 
           <p className="mt-4 text-xs text-[#A89882]">
-            Mỗi ấn cần được giữ ổn định 2.0 giây để khóa ấn và chuyển bước.
+            Mỗi ấn cần được giữ ổn định 1.0 giây để khóa ấn và chuyển bước.
           </p>
         </div>
       </div>

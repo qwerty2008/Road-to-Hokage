@@ -12,7 +12,7 @@ import { JUTSUS } from '../data/jutsus';
 
 test('accuracy rule rejects predictions at or below 30% and accepts strictly above 30%', () => {
   assert.equal(DEFAULT_MIN_CONFIDENCE, 0.3);
-  assert.equal(DEFAULT_HOLD_DURATION_MS, 2000);
+  assert.equal(DEFAULT_HOLD_DURATION_MS, 1000);
 
   const at25 = isFrameAcceptedForTarget(
     { hasHand: true, predictedSign: 'Tora', confidence: 0.25 },
@@ -52,7 +52,7 @@ test('wrong sign or missing hand is rejected with accurate reason', () => {
   assert.equal(wrongSign.reason, 'wrong_sign');
 });
 
-test('holding valid sign for 2 seconds advances step and completes multi-sign jutsu', () => {
+test('holding valid sign for 1 second advances step and completes multi-sign jutsu', () => {
   let state = createInitialTrainingState(['Uma', 'Tora', 'Mi']);
   let now = 1000;
 
@@ -66,8 +66,8 @@ test('holding valid sign for 2 seconds advances step and completes multi-sign ju
   assert.equal(res.stepAdvanced, false);
   assert.equal(res.isTargetMatched, true);
 
-  // Advance in 200ms increments up to 1800ms -> should NOT advance yet
-  for (let i = 0; i < 9; i++) {
+  // Advance in 200ms increments up to 800ms -> should NOT advance yet
+  for (let i = 0; i < 4; i++) {
     now += 200;
     res = evaluatePredictionStep(
       state,
@@ -77,9 +77,9 @@ test('holding valid sign for 2 seconds advances step and completes multi-sign ju
     state = res.nextState;
     assert.equal(res.stepAdvanced, false);
   }
-  assert.equal(state.holdElapsedMs, 1800);
+  assert.equal(state.holdElapsedMs, 800);
 
-  // Next 200ms reaches 2000ms -> step 1 locks in and advances to Tora
+  // Next 200ms reaches 1000ms -> step 1 locks in and advances to Tora
   now += 200;
   res = evaluatePredictionStep(
     state,
@@ -105,8 +105,8 @@ test('holding valid sign for 2 seconds advances step and completes multi-sign ju
   assert.equal(res.rejectionReason, 'low_confidence');
   assert.equal(state.holdElapsedMs, 0);
 
-  // Hold Tora for 2000ms (10 ticks of 200ms)
-  for (let i = 0; i < 10; i++) {
+  // Hold Tora for 1000ms (5 ticks of 200ms)
+  for (let i = 0; i < 5; i++) {
     now += 200;
     res = evaluatePredictionStep(
       state,
@@ -119,8 +119,8 @@ test('holding valid sign for 2 seconds advances step and completes multi-sign ju
   assert.equal(res.lockedSign, 'Tora');
   assert.equal(state.currentStepIndex, 2);
 
-  // Hold final sign Mi for 2000ms -> completes jutsu
-  for (let i = 0; i < 10; i++) {
+  // Hold final sign Mi for 1000ms -> completes jutsu
+  for (let i = 0; i < 5; i++) {
     now += 200;
     res = evaluatePredictionStep(
       state,
@@ -139,8 +139,8 @@ test('brief drop within jitter grace keeps hold progress, longer drop resets hol
   let state = createInitialTrainingState(['Tora']);
   let now = 5000;
 
-  // Build 1000ms of hold
-  for (let i = 0; i <= 5; i++) {
+  // Build 600ms of hold (mid-hold, under 1000ms completion)
+  for (let i = 0; i <= 3; i++) {
     const res = evaluatePredictionStep(
       state,
       { hasHand: true, predictedSign: 'Tora', confidence: 0.8 },
@@ -148,22 +148,22 @@ test('brief drop within jitter grace keeps hold progress, longer drop resets hol
     );
     state = res.nextState;
   }
-  assert.equal(state.holdElapsedMs, 1000);
+  assert.equal(state.holdElapsedMs, 600);
 
-  // 200ms drop (< 350ms grace) retains 1000ms
+  // 200ms drop (< 350ms grace) retains 600ms
   const dropShort = evaluatePredictionStep(
     state,
     { hasHand: true, predictedSign: 'Tora', confidence: 0.2 },
-    now + 1200,
+    now + 800,
   );
   state = dropShort.nextState;
-  assert.equal(state.holdElapsedMs, 1000);
+  assert.equal(state.holdElapsedMs, 600);
 
   // Another 250ms drop (total 450ms > 350ms grace) resets to 0
   const dropLong = evaluatePredictionStep(
     state,
     { hasHand: true, predictedSign: 'Tora', confidence: 0.2 },
-    now + 1450,
+    now + 1050,
   );
   state = dropLong.nextState;
   assert.equal(state.holdElapsedMs, 0);

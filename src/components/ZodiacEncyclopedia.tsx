@@ -18,7 +18,7 @@ export function ZodiacEncyclopedia({ onPracticeSign }: ZodiacEncyclopediaProps) 
             12 Ấn Thủ Theo 12 Con Giáp
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#C7B7A2]">
-            Hình ảnh thực tế tư thế bàn tay tương ứng trực tiếp với 12 nhãn trong mô hình AI. Chọn bất kỳ ấn nào để luyện giữ ổn định trong 2 giây.
+            Hình ảnh thực tế tư thế bàn tay tương ứng trực tiếp với 12 nhãn trong mô hình AI. Chọn bất kỳ ấn nào để luyện giữ ổn định trong 1 giây.
           </p>
         </div>
         <p className="text-xs text-[#A89882] tabular-nums">

@@ -28,7 +28,7 @@ export function JutsuSequenceBar({
         </h2>
         <p className="text-xs text-[#B5A591] tabular-nums">
           Bước {Math.min(currentStepIndex + (completed ? 0 : 1), sequence.length)} /{' '}
-          {sequence.length} · Giữ mỗi ấn ổn định 2.0 giây
+          {sequence.length} · Giữ mỗi ấn ổn định 1.0 giây
         </p>
       </div>
 
