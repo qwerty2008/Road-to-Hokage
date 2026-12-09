@@ -184,3 +184,27 @@ test('all 12 zodiac signs map 1-to-1 with model labels and every jutsu sequence 
     }
   }
 });
+
+test('every jutsu resolves to verified online anime audio and smoke sprite assets', async () => {
+  const { AUDIO_RESOURCES, SMOKE_SPRITE_SETS, getJutsuAudioPlan } = await import(
+    '../data/vfxResources'
+  );
+
+  assert.equal(AUDIO_RESOURCES.handSealsOgg.length, 3);
+  assert.equal(SMOKE_SPRITE_SETS.length, 3);
+  for (const set of SMOKE_SPRITE_SETS) {
+    assert.equal(set.length, 5);
+    for (const url of set) {
+      assert.ok(url.startsWith('https://cdn.jsdelivr.net/gh/'), `Invalid sprite URL ${url}`);
+    }
+  }
+
+  for (const jutsu of JUTSUS) {
+    const plan = getJutsuAudioPlan(jutsu.element, jutsu.vfxVariant);
+    assert.ok(
+      plan.primaryUrl.startsWith('https://cdn.jsdelivr.net/gh/'),
+      `Invalid primary audio URL for ${jutsu.id}`,
+    );
+    assert.ok(plan.primaryVolume > 0 && plan.primaryVolume <= 1);
+  }
+});

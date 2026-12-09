@@ -163,7 +163,7 @@ export default function App() {
   const triggerJutsuEffect = useCallback((jutsu: Jutsu) => {
     setVfxJutsu(jutsu);
     setVfxTriggerId((id) => id + 1);
-    soundEngine.playJutsuUnleash(jutsu.element);
+    soundEngine.playJutsuUnleash(jutsu.element, jutsu.vfxVariant);
   }, []);
 
   const showLockFlash = useCallback((signId: ModelSignId) => {
@@ -447,11 +447,13 @@ export default function App() {
     return () => window.clearInterval(intervalId);
   }, [simulationMode, cameraActive, processFrame]);
 
-  // Clean up on unmount
+  // Preload crisp hand-seal audio on mount & clean up on unmount
   useEffect(() => {
+    soundEngine.preloadCoreAudio();
     return () => {
       stopCamera();
       pipelineRef.current?.dispose();
+      soundEngine.stopActiveJutsuAudio();
       if (lockTimerRef.current) {
         window.clearTimeout(lockTimerRef.current);
       }
@@ -523,6 +525,9 @@ export default function App() {
     const next = !muted;
     setMuted(next);
     soundEngine.muted = next;
+    if (next) {
+      soundEngine.stopActiveJutsuAudio();
+    }
   };
 
   const safeStepIndex = Math.min(trainingState.currentStepIndex, activeSequence.length - 1);
@@ -624,7 +629,7 @@ export default function App() {
           <JutsuShowcase
             masteredIds={masteredIds}
             onSelectForTraining={handleSelectJutsu}
-            onPlaySound={(jutsu) => soundEngine.playJutsuUnleash(jutsu.element)}
+            onPlaySound={(jutsu) => soundEngine.playJutsuUnleash(jutsu.element, jutsu.vfxVariant)}
           />
         )}
       </main>
